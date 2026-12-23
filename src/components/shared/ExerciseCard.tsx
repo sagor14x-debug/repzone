@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import Link from "next/link";
 
 export interface IExercise {
   id: number;
@@ -64,7 +65,6 @@ const ExerciseCard = ({ exercise }: ExerciseCardProps) => {
           {exercise.description}
         </p>
 
-        {/* Divider */}
         <div className="my-4 border-t border-white/10" />
 
         {/* Workout Stats */}
@@ -116,6 +116,14 @@ const ExerciseCard = ({ exercise }: ExerciseCardProps) => {
           </span>
 
         </div>
+
+        {/* Details Button */}
+        <Link
+          href={`/exercises/${exercise.id}`}
+          className="mt-5 block w-full rounded-lg bg-lime-400 py-3 text-center text-sm font-extrabold text-black transition hover:bg-lime-300"
+        >
+          View Details →
+        </Link>
 
       </div>
     </div>
